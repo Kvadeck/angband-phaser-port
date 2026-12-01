@@ -6,6 +6,10 @@ import {
   randDiv,
   randRange,
   damroll,
+  randSpread,
+  oneIn,
+  randomChanceCheck,
+  randomChanceScaled,
 } from '@/game/z'
 
 describe('Rand (port of z-rand)', () => {
@@ -132,11 +136,93 @@ describe('Rand (port of z-rand)', () => {
 
       expect(a).toBe(b)
     })
+
+    it('CI smoke: damroll(1, 1) is always 1', () => {
+      randStateInit(1)
+      expect(damroll(1, 1)).toBe(1)
+    })
   })
 
-  it('CI smoke: damroll(1, 1) is always 1', () => {
-    randStateInit(1)
-    expect(damroll(1, 1)).toBe(1)
+  describe('randSpread', () => {
+    it('returns values in [A - D, A + D]', () => {
+      randStateInit(4)
+      for (let i = 0; i < 200; i++) {
+        const n = randSpread(1, 1)
+        expect(n).toBeGreaterThanOrEqual(0)
+        expect(n).toBeLessThanOrEqual(2)
+      }
+    })
+
+    it('same seed gives the same sequence', () => {
+      randStateInit(4)
+      const a = [randSpread(10, 3), randSpread(10, 3)]
+
+      randStateInit(4)
+      const b = [randSpread(10, 3), randSpread(10, 3)]
+
+      expect(a).toEqual(b)
+    })
+  })
+
+  describe('oneIn', () => {
+    it('oneIn(1) is always true', () => {
+      randStateInit(1)
+      for (let i = 0; i < 50; i++) {
+        expect(oneIn(1)).toBe(true)
+      }
+    })
+
+    it('same seed gives the same sequence', () => {
+      randStateInit(42)
+      const a = [oneIn(3), oneIn(3), oneIn(3)]
+
+      randStateInit(42)
+      const b = [oneIn(3), oneIn(3), oneIn(3)]
+
+      expect(a).toEqual(b)
+    })
+  })
+
+  describe('randomChanceCheck', () => {
+    it('0/100 never succeeds', () => {
+      randStateInit(9)
+      for (let i = 0; i < 100; i++) {
+        expect(randomChanceCheck({ numerator: 0, denominator: 100 })).toBe(false)
+      }
+    })
+
+    it('100/100 always succeeds', () => {
+      randStateInit(9)
+      for (let i = 0; i < 100; i++) {
+        expect(randomChanceCheck({ numerator: 100, denominator: 100 })).toBe(true)
+      }
+    })
+
+    it('same seed gives the same sequence', () => {
+      const chance = { numerator: 7, denominator: 13 }
+
+      randStateInit(77)
+      const a = [randomChanceCheck(chance), randomChanceCheck(chance)]
+
+      randStateInit(77)
+      const b = [randomChanceCheck(chance), randomChanceCheck(chance)]
+
+      expect(a).toEqual(b)
+    })
+  })
+
+  describe('randomChanceScaled', () => {
+    it('matches Angband example 7/13', () => {
+      const chance = { numerator: 7, denominator: 13 }
+      expect(randomChanceScaled(chance, 100)).toBe(53)
+      expect(randomChanceScaled(chance, 1000)).toBe(538)
+    })
+
+    it('returns an integer', () => {
+      const n = randomChanceScaled({ numerator: 1, denominator: 3 }, 100)
+      expect(Number.isInteger(n)).toBe(true)
+      expect(n).toBe(33)
+    })
   })
 })
 

@@ -9,6 +9,7 @@ export {
   locIsZero,
   locOffset,
   locSum,
+  randLoc,
   type Loc,
 } from './type'
 
@@ -26,7 +27,13 @@ export {
   randStateInit,
   randDiv,
   randRange,
-  damroll 
+  damroll,
+  randint0,
+  randint1,
+  randSpread,
+  oneIn,
+  randomChanceCheck,
+  randomChanceScaled,
 } from './rand'
 
 export const GAME_CORE_READY = false

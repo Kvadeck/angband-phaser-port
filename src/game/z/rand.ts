@@ -109,10 +109,18 @@ export const randRange = (A: number, B: number): number => {
 export const randint0 = (m: number): number => randDiv(m)
 export const randint1 = (m: number): number => randDiv(m) + 1
 
-/** Port of damroll — NdS dice (e.g. 2d6). CI smoke touch. */
+/** Порт damroll — бросок NdS (например 2d6). */
 export const damroll = (num: number, sides: number): number => {
   if (sides <= 0) return 0
   let sum = 0
   for (let i = 0; i < num; i++) sum += randint1(sides)
   return sum
 }
+
+export const randSpread = (A: number, D: number): number => A + randint0(1 + D + D) - D
+
+export const oneIn = (x: number): boolean => !randint0(x)
+
+export const randomChanceCheck = (c: RandomChance): boolean => randint0(c.denominator) >= c.denominator - c.numerator
+
+export const randomChanceScaled = (c: RandomChance, scale: number): number => Math.trunc((scale * c.numerator) / c.denominator)
