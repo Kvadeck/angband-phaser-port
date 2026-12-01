@@ -25,7 +25,7 @@ describe('Rand (port of z-rand)', () => {
 
     randStateInit(12345)
     const b = [wellRng1024a(), wellRng1024a(), wellRng1024a()]
-
+    
     expect(a).toEqual(b)
   })
 

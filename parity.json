@@ -20,7 +20,7 @@
           "upstream": "src/z-type.h / src/z-type.c",
           "typescript": "src/game/z/type.ts",
           "status": "partial",
-          "notes": "Loc + helpers (locEq, locSum, …); no randLoc (needs z-rand), no point_set / grouper yet; camelCase; Loc is readonly, always create new object.",
+          "notes": "Loc (координаты)\nЕсть Loc и хелперы (locEq, locSum и т.п.). Пока нет randLoc (нужен z-rand), нет point_set / grouper. Именование — camelCase. Loc только для чтения: не меняем поля на месте, всегда создаём новый объект.",
           "functions": [
             {
               "id": "loc",
@@ -56,7 +56,7 @@
               "id": "rand_loc",
               "c": "rand_loc",
               "ts": "randLoc",
-              "done": false
+              "done": true
             },
             {
               "id": "loc_offset",
@@ -101,7 +101,7 @@
           "upstream": "src/z-rand.h / src/z-rand.c",
           "typescript": "src/game/z/rand.ts",
           "status": "partial",
-          "notes": "Core WELL1024a + LCRNG + Rand_state_init ported; types RandomValue / RandomChance / Aspect present; no Rand_div / randint* / damroll / m_bonus / randcalc yet. JS uses Math.imul + >>> 0 for uint32 parity.",
+          "notes": "Rand (случайность)\nПеренесены ядро WELL1024a, LCRNG и Rand_state_init, плюс randDiv / randRange / randint0 / randint1 / randSpread / oneIn / damroll / randomChanceCheck / randomChanceScaled. Типы RandomValue / RandomChance / Aspect уже есть. Ещё нет: Rand_normal, m_bonus, randcalc (и связанные). В JS для совпадения с uint32 в C используются Math.imul и >>> 0.",
           "functions": [
             {
               "id": "lcrng",
@@ -137,25 +137,25 @@
               "id": "randint0",
               "c": "randint0",
               "ts": "randint0",
-              "done": false
+              "done": true
             },
             {
               "id": "randint1",
               "c": "randint1",
               "ts": "randint1",
-              "done": false
+              "done": true
             },
             {
               "id": "rand_spread",
               "c": "rand_spread",
               "ts": "randSpread",
-              "done": false
+              "done": true
             },
             {
               "id": "one_in",
               "c": "one_in_",
               "ts": "oneIn",
-              "done": false
+              "done": true
             },
             {
               "id": "rand_range",
@@ -227,13 +227,13 @@
               "id": "random_chance_check",
               "c": "random_chance_check",
               "ts": "randomChanceCheck",
-              "done": false
+              "done": true
             },
             {
               "id": "random_chance_scaled",
               "c": "random_chance_scaled",
               "ts": "randomChanceScaled",
-              "done": false
+              "done": true
             },
             {
               "id": "rand_fix",
@@ -248,7 +248,7 @@
           "upstream": "src/z-queue.h / src/z-queue.c",
           "typescript": "src/game/z/queue.ts",
           "status": "partial",
-          "notes": "Integer-only (number); no q_push_ptr / q_pop_ptr; no q_free (GC); overflow/underflow → throw (C: abort)",
+          "notes": "Queue (очередь)\nТолько целые числа (number). Нет q_push_ptr / q_pop_ptr. Нет q_free — память убирает GC. При переполнении / опустошении — throw (в C там был abort).",
           "functions": [
             {
               "id": "q_new",
