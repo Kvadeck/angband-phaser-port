@@ -20,7 +20,7 @@
           "upstream": "src/z-type.h / src/z-type.c",
           "typescript": "src/game/z/type.ts",
           "status": "partial",
-          "notes": "Loc (координаты)\nЕсть Loc и хелперы (locEq, locSum и т.п.). Пока нет randLoc (нужен z-rand), нет point_set / grouper. Именование — camelCase. Loc только для чтения: не меняем поля на месте, всегда создаём новый объект.",
+          "notes": "Loc (координаты)\nЕсть Loc и хелперы (locEq, locSum, randLoc и т.п.). Пока нет point_set / grouper. Именование — camelCase. Loc только для чтения: не меняем поля на месте, всегда создаём новый объект.",
           "functions": [
             {
               "id": "loc",
@@ -292,8 +292,52 @@
           "id": "cave",
           "upstream": "src/cave.h / src/cave.c",
           "typescript": "src/game/cave/",
-          "status": "stub",
-          "notes": "chunk, square, feats, kek test, deploy!"
+          "status": "partial",
+          "notes": "Cave (карта этажа)\nМинимальный M1-каркас: Chunk, Square (только feat), 4 базовых feat (FEAT_FLOOR / FEAT_WALL / FEAT_LESS / FEAT_MORE), caveNew, squareInBounds, square, squareSetFeat и предикаты (squareIsFloor / squareIsWall / squareIsStairs). Пока без bitflag, света, монстров, предметов и ловушек.",
+          "functions": [
+            {
+              "id": "cave_new",
+              "c": "cave_new",
+              "ts": "caveNew",
+              "done": true
+            },
+            {
+              "id": "square_in_bounds",
+              "c": "square_in_bounds",
+              "ts": "squareInBounds",
+              "done": true
+            },
+            {
+              "id": "square",
+              "c": "square",
+              "ts": "square",
+              "done": true
+            },
+            {
+              "id": "square_set_feat",
+              "c": "square_set_feat",
+              "ts": "squareSetFeat",
+              "done": true
+            },
+            {
+              "id": "square_isfloor",
+              "c": "square_isfloor",
+              "ts": "squareIsFloor",
+              "done": true
+            },
+            {
+              "id": "square_isrock",
+              "c": "square_isrock",
+              "ts": "squareIsWall",
+              "done": true
+            },
+            {
+              "id": "square_isstairs",
+              "c": "square_isstairs",
+              "ts": "squareIsStairs",
+              "done": true
+            }
+          ]
         },
         {
           "id": "cave-square",
