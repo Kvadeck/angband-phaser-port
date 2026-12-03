@@ -3,6 +3,7 @@ import { onMounted } from 'vue'
 import type { ParityModule, ParityStatus } from '../types'
 import { useParity } from '../composables/useParity'
 import ModuleDualView from '../components/ModuleDualView.vue'
+import AutoResizeTextarea from '../components/AutoResizeTextarea.vue'
 
 const {
   data,
@@ -51,10 +52,8 @@ const handleCycleStatus = (moduleId: string) => {
   cycleStatus(moduleId)
 }
 
-const handleNotesChange = (moduleId: string, event: Event) => {
-  const target = event.target
-  if (!(target instanceof HTMLTextAreaElement)) return
-  handleNotesInput(moduleId, target.value)
+const handleNotesChange = (moduleId: string, value: string) => {
+  handleNotesInput(moduleId, value)
 }
 
 const handleRowClick = (moduleId: string) => {
@@ -251,11 +250,11 @@ onMounted(() => {
                   {{ progressLabel(module) || '—' }}
                 </td>
                 <td class="px-3 py-3" @click="handleStop">
-                  <textarea
-                    :value="module.notes"
-                    rows="2"
+                  <AutoResizeTextarea
+                    :model-value="module.notes"
+                    :rows="2"
                     class="w-full resize-y rounded border border-[var(--line)] bg-white px-2 py-1.5 text-sm leading-snug outline-none focus:border-[var(--accent)]"
-                    @input="handleNotesChange(module.id, $event)"
+                    @update:model-value="handleNotesChange(module.id, $event)"
                   />
                 </td>
               </tr>

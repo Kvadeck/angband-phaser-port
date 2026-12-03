@@ -3,6 +3,7 @@ import { computed, onMounted, ref, watch } from 'vue'
 import type { ParityModule, ParityStatus } from '../types'
 import { highlightCode } from '../lib/highlight'
 import { resolveTypescriptPaths, resolveUpstreamPaths } from '../lib/paths'
+import AutoResizeTextarea from './AutoResizeTextarea.vue'
 
 const props = defineProps<{
   module: ParityModule
@@ -103,10 +104,8 @@ const handleCycleStatus = () => {
   emit('cycleStatus', props.module.id)
 }
 
-const handleNotesChange = (event: Event) => {
-  const target = event.target
-  if (!(target instanceof HTMLTextAreaElement)) return
-  emit('notesInput', props.module.id, target.value)
+const handleNotesChange = (value: string) => {
+  emit('notesInput', props.module.id, value)
 }
 
 const handleToggleFunction = (functionId: string) => {
@@ -179,11 +178,11 @@ onMounted(() => {
 
     <label class="flex flex-col gap-1 text-xs text-[var(--mute)]">
       Notes
-      <textarea
-        :value="module.notes"
-        rows="2"
+      <AutoResizeTextarea
+        :model-value="module.notes"
+        :rows="2"
         class="w-full resize-y rounded border border-[var(--line)] bg-white/70 px-3 py-2 text-sm text-[var(--ink)] outline-none focus:border-[var(--accent)]"
-        @input="handleNotesChange"
+        @update:model-value="handleNotesChange"
       />
     </label>
 
